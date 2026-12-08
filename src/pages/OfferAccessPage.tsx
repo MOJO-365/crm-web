@@ -601,6 +601,7 @@ export const OfferAccessPage = () => {
         return !!(firstName && lastName);
     };
 
+    /* Phone OTP handlers commented out while service is on hold
     const handleSendCode = async () => {
         if (!customerData?.number) {
             toast.error('Mobile number not available');
@@ -662,8 +663,8 @@ export const OfferAccessPage = () => {
         }
     };
 
-    // Check if phone is already verified from DB or locally verified
-    const isPhoneVerified = customerData.phoneVerifiedAt || mobileVerification.verified;
+    // const isPhoneVerified = customerData.phoneVerifiedAt || mobileVerification.verified;
+    */
 
     // Phone OTP verification is temporarily on hold; allow signing without phone OTP
     // const canSign = isPhoneVerified;

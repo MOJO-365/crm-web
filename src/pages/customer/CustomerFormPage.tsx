@@ -34,7 +34,7 @@ import {
 import { DNSP_MAP, SALE_TYPE_OPTIONS, BILLING_PREF_OPTIONS, ID_TYPE_OPTIONS, STATE_OPTIONS, TITLE_OPTIONS, RATE_TYPE_MAP } from '@/lib/constants';
 import { getData } from 'country-list';
 import { secondaryApiAxios, apiAxios } from '@/lib/apollo';
-import { formatDateTime, formatSydneyTime } from '@/lib/date';
+import { /* formatDateTime, */ formatSydneyTime } from '@/lib/date';
 import {
     ChevronRightIcon,
     HomeIcon,
@@ -569,11 +569,11 @@ export const CustomerFormPage = () => {
     // Phone verification state
     const [phoneVerified, setPhoneVerified] = useState(false);
     const [phoneVerifiedAt, setPhoneVerifiedAt] = useState<string | null>(null);
-    const [otpSent, setOtpSent] = useState(false);
-    const [otpCode, setOtpCode] = useState('');
-    const [otpSending, setOtpSending] = useState(false);
-    const [otpVerifying, setOtpVerifying] = useState(false);
-    const [verificationError, setVerificationError] = useState<string>('');
+    // const [otpSent, setOtpSent] = useState(false);
+    // const [otpCode, setOtpCode] = useState('');
+    // const [otpSending, setOtpSending] = useState(false);
+    // const [otpVerifying, setOtpVerifying] = useState(false);
+    // const [verificationError, setVerificationError] = useState<string>('');
     const [restrictedFeatureError, setRestrictedFeatureError] = useState(false);
     const [isFormDirty, setIsFormDirty] = useState(false);
     const [submittingStatus, setSubmittingStatus] = useState<number | null>(null);
@@ -1773,6 +1773,7 @@ export const CustomerFormPage = () => {
     };
 
     // Handlers
+    /* Phone OTP handlers commented out while service is on hold
     const handleSendOTP = async () => {
         if (!formData.phone?.trim()) return toast.error('Enter a mobile number first');
         if (phoneVerified) return toast.info('Phone is already verified');
@@ -1800,6 +1801,7 @@ export const CustomerFormPage = () => {
         } catch (err: any) { setVerificationError('Verification failed'); }
         finally { setOtpVerifying(false); }
     };
+    */
 
     const handleTariffChange = (uidOrCode: string) => {
         // Try finding by UID first (preferred for uniqueness in UI), fallback to code string
