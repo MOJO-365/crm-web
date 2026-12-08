@@ -26,7 +26,7 @@ import {
     //  formatDateTime, 
     formatDate
 } from '@/lib/date';
-import { sendVerification, checkVerification } from '@/lib/twilio';
+// import { sendVerification, checkVerification } from '@/lib/twilio';
 
 
 async function loadSignaturePad(): Promise<void> {
@@ -77,12 +77,14 @@ export const OfferAccessPage = () => {
         firstDebitDate: ''
     });
 
+    /* Mobile verification state commented out while service is on hold
     const [mobileVerification, setMobileVerification] = useState({
         code: '',
         sent: false,
         verified: false,
         verifying: false
     });
+    */
 
     // Signature Modal State
     const [showModal, setShowModal] = useState(false);

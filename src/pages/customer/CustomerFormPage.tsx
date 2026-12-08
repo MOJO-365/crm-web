@@ -58,7 +58,7 @@ import {
     GiftIcon,
     InfoIcon
 } from '@/components/icons';
-import { sendVerification, checkVerification, normalisePhone, denormalisePhone } from '@/lib/twilio';
+import { /* sendVerification, checkVerification, */ normalisePhone, denormalisePhone } from '@/lib/twilio';
 
 // import { calculateDiscountedRate } from '@/lib/rate-utils';
 import {
@@ -1149,7 +1149,7 @@ export const CustomerFormPage = () => {
             if (c.phoneVerifiedAt) {
                 setPhoneVerified(true);
                 setPhoneVerifiedAt(c.phoneVerifiedAt);
-                setOtpSent(true);
+                // setOtpSent(true);
             }
 
             // Prefill address search field
