@@ -665,7 +665,9 @@ export const OfferAccessPage = () => {
     // Check if phone is already verified from DB or locally verified
     const isPhoneVerified = customerData.phoneVerifiedAt || mobileVerification.verified;
 
-    const canSign = isPhoneVerified;
+    // Phone OTP verification is temporarily on hold; allow signing without phone OTP
+    // const canSign = isPhoneVerified;
+    const canSign = true;
 
     // Check if signature section is complete for enabling save button
     // const isSignatureComplete = mode === 'type' ? typed.trim().length > 0 : true;
@@ -1094,10 +1096,10 @@ export const OfferAccessPage = () => {
                 </div>
 
                 {/* Verification Card - Conditionally Rendered */}
-                {/* Sign Button Area - Sticky at bottom */}
+                {/* Sign Button Area - Sticky at bottom (phone OTP verification commented out while service is on hold) */}
                 <div className="fixed bottom-0 left-0 right-0 bg-white dark:bg-slate-900 border-t border-border shadow-lg py-4 px-4 sm:px-6 lg:px-8 z-40">
                     <div className="max-w-4xl mx-auto">
-                        {!isPhoneVerified ? (
+                        {/* {!isPhoneVerified ? (
                             <div className="flex flex-col sm:flex-row items-center gap-4 animate-in slide-in-from-bottom-2">
                                 <div className="text-left w-full sm:w-auto">
                                     <h3 className="text-sm font-semibold text-foreground">Verify your mobile number</h3>
@@ -1142,32 +1144,32 @@ export const OfferAccessPage = () => {
                                     )}
                                 </div>
                             </div>
-                        ) : (
-                            <div className="flex justify-end animate-in fade-in">
-                                <div className="flex items-center gap-4">
-                                    {!canSign && (
-                                        <span className="text-xs text-gray-400">
-                                            {isPhoneVerified
-                                                ? 'Complete direct debit details to sign.'
-                                                : 'Verify your mobile number to sign.'}
-                                        </span>
-                                    )}
-                                    <Button
-                                        disabled={!canSign}
-                                        onClick={() => {
-                                            setDirectDebitOptIn(true);
-                                            setShowModal(true);
-                                        }}
-                                        className={`px-8 transition-all ${canSign
-                                            ? 'bg-green-600 hover:bg-green-700 text-white shadow-md cursor-pointer'
-                                            : 'bg-muted text-muted-foreground cursor-not-allowed'
-                                            }`}
-                                    >
+                        ) : ( */}
+                        <div className="flex justify-end animate-in fade-in">
+                            <div className="flex items-center gap-4">
+                                {/* {!canSign && (
+                                    <span className="text-xs text-gray-400">
+                                        {isPhoneVerified
+                                            ? 'Complete direct debit details to sign.'
+                                            : 'Verify your mobile number to sign.'}
+                                    </span>
+                                )} */}
+                                <Button
+                                    disabled={!canSign}
+                                    onClick={() => {
+                                        setDirectDebitOptIn(true);
+                                        setShowModal(true);
+                                    }}
+                                    className={`px-8 transition-all ${canSign
+                                        ? 'bg-green-600 hover:bg-green-700 text-white shadow-md cursor-pointer'
+                                        : 'bg-muted text-muted-foreground cursor-not-allowed'
+                                        }`}
+                                >
                                         Sign
                                     </Button>
                                 </div>
                             </div>
-                        )}
+                        {/* )} */}
                     </div>
                 </div>
 

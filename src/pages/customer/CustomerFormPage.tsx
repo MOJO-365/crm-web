@@ -2738,6 +2738,7 @@ export const CustomerFormPage = () => {
                                                         </div>
                                                         <Input containerClassName="w-full sm:w-56" className="rounded-l-none" placeholder="400 000 000" value={formData.phone} onChange={(e) => updateField('phone', e.target.value)} onBlur={() => handleBlur('phone')} />
                                                     </div>
+                                                    {/* Phone OTP verification hidden while service is on hold
                                                     <Button
                                                         onClick={handleSendOTP}
                                                         type="button"
@@ -2797,6 +2798,7 @@ export const CustomerFormPage = () => {
                                                             at {formatDateTime(phoneVerifiedAt)}
                                                         </span>
                                                     )}
+                                                    */}
                                                 </div>
                                             </Field>
 
